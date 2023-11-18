@@ -1,1 +1,1 @@
-# 1
+# POST user/register?username=<username>
