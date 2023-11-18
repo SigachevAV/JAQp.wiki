@@ -6,55 +6,64 @@
 https://dbdiagram.io
 
 ```
-Table quez {
-  id_quez integer [primary key]
-  name text [not null]
-  owner_id integer [not null]
-  created_at timestamp [not null]
-  tag text
+
+Table "answer" {
+  "id" integer [not null]
+  "id_question" integer [not null]
+  "content" text [not null]
+  "is_picture" boolean [not null, default: false]
+  "is_right" boolean [not null]
+  "created_at" timestamp [not null]
 }
 
-Table users {
-  id integer [primary key]
-  username varchar [not null]
-  role integer [not null, default:0]
-  created_at timestamp [not null]
+Table "question" {
+  "id" integer [not null]
+  "content" text [not null]
+  "is_picture" boolean [not null, default: false]
+  "id_quez" integer [not null]
+  "created_at" timestamp [not null]
 }
 
-Table question {
-  id_question integer [primary key]
-  contetn text [not null]
-  is_picture boolean [not null]
-  id_quez integer [not null]
-  created_at timestamp [not null]
+Table "quez" {
+  "id" integer [not null]
+  "name" text [not null]
+  "owner_id" integer [not null]
+  "tag" text
+  "created_at" timestamp [not null]
 }
 
-Table answer {
-  id_question integer [not null]
-  id_answer integer [primary key]
-  contetn text [not null]
-  is_picture boolean [not null]
-  is_right boolean 
-  created_at timestamp [not null]
+Table "user_answer" {
+  "id_question" integer [not null]
+  "id_answer" integer [not null]
+  "id_quez" integer [not null]
+  "id_user" integer
+  "created_at " timestamp [not null]
 }
 
-Table user_answer {
-  id_question integer [not null]
-  id_answer integer [not null]
-  id_quez integer [not null]
-  id_user integer
-  created_at timestamp [not null]
+Table "users" {
+  "id" integer [not null]
+  "username" "character varying" [not null]
+  "role" integer [not null, default: 0]
+  "created_at" timestamp [not null]
+  "password" "character varying" [not null]
+  "first_name" "character varying"
+  "second_name" "character varying"
+  "last_name" "character varying"
+  "burth_date" date
 }
 
-Ref: quez.owner_id < users.id
+Ref "answer_id_question_fkey":"question"."id" < "answer"."id_question"
 
-Ref: quez.id_quez > question.id_quez
+Ref "question_id_quez_fkey":"quez"."id" < "question"."id_quez"
 
-Ref: answer.id_question < question.id_quez
+Ref "quez_owner_id_fkey":"users"."id" < "quez"."owner_id"
 
-Ref: user_answer.id_question <> question.id_question
-Ref: user_answer.id_answer <> answer.id_answer
-Ref: user_answer.id_quez <> quez.id_quez
-Ref: user_answer.id_user <> users.id
+Ref "user_answer_id_answer_fkey":"answer"."id" < "user_answer"."id_answer"
+
+Ref "user_answer_id_question_fkey":"question"."id" < "user_answer"."id_question"
+
+Ref "user_answer_id_quez_fkey":"quez"."id" < "user_answer"."id_quez"
+
+Ref "user_answer_id_user_fkey":"users"."id" < "user_answer"."id_user"
 
 ```
