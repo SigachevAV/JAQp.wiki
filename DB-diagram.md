@@ -1,7 +1,8 @@
 # As SVG
 # As text
 https://dbdiagram.io/d
-`Table quez {
+`
+Table quez {
   id_quez integer [primary key]
   name text [not null]
   owner_id integer [not null]
@@ -51,5 +52,4 @@ Ref: user_answer.id_question <> question.id_question
 Ref: user_answer.id_answer <> answer.id_answer
 Ref: user_answer.id_quez <> quez.id_quez
 Ref: user_answer.id_user <> users.id
-
 `
