@@ -1,6 +1,5 @@
 # As SVG
 
-![Documents/DBDiogram.svg](https://github.com/SigachevAV/JAQp/blob/master/Documents/DBDiogram.svg)
 
 # As text
 https://dbdiagram.io
