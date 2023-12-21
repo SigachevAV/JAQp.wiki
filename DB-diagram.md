@@ -30,6 +30,8 @@ Table "quez" {
   "owner_id" integer [not null]
   "tag" text
   "created_at" timestamp [not null]
+  "description" text
+  "image" text 
 }
 
 Table "user_answer" {
