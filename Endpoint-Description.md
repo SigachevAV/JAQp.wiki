@@ -26,15 +26,28 @@
 ```
 {
   [
-    quez_name: "name"
-    quez_id: "id"
-    quez_img: "img_link"
+    {
+      quez_name: "name"
+      quez_id: "id"
+      quez_aithor: "author"
+      quez_tag: "tag"
+      quez_img: "img_link"
+      quez_date: "dd.MM.yyyy"
+      quez_decription: "description"
+  
+    }
   ],
   ...
   [
-    quez_name: "name"
-    quez_id: "id"
-    quez_img: "img_link"
+    {
+      quez_name: "name"
+      quez_id: "id"
+      quez_aithor: "author"
+      quez_tag: "tag"
+      quez_img: "img_link"
+      quez_date: "dd.MM.yyyy"
+      quez_decription: "description"
+    }
   ],
 }
 ```
@@ -45,7 +58,36 @@
 {
   quez_name: "name"
   quez_img: "img_link"
+  quez_aithor: "author"
+  quez_tag: "tag"
+  quez_date: "dd.MM.yyyy"
   quez_decription: "description"
   quez_questions: ["question_id", ... "question_id"]
 }
 ```
+### GET quez/{id}/result?token=TOKEN
+Возвращает процент парвильных ответов
+```
+  {
+    right: 0.88
+  }
+```
+## Question
+### GET question/{question_id}
+```
+{
+  question_contents: "contents"
+  question_isPic: bool
+  question_answers: [answer_id ... answer_id]
+}
+```
+## Answer
+### GET answer/{answer_id}
+```
+{
+  answer_contents: "contents"
+  answer_isPic: bool
+}
+```
+### POST answer/?answer_id=id&&token=token
+Используется для того чтобы оставить ответ на вопрос.
